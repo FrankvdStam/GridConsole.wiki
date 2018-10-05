@@ -1,0 +1,61 @@
+*** Welcome to the GridConsole wiki!
+
+Since the library is so lightweight, this is all there is to it:
+- Elements
+- The console
+- Grid
+- Putting it together
+
+*** Elements
+Elements must implement the abstract base class ABaseElement. This class has some basic functionality like forgound and background color. All derived classes must implement height and width properties and call it's constructor.
+
+The Text and Button element takes a string value text.
+```C#
+Text t = new Text("Sample text");
+Button b = new Button("Sample button");
+```
+
+Text is not selectable and only has 1 set of colors, these can be set in the constructor.
+Button is selectable and has 2 sets of colors, normal and highlighted. These can also all be set in the constructor.
+
+Every element has an EnterPressedEvent. You can subscribe to this even with the following singature:
+
+```C#
+void ElementClicked(ABaseElement element)
+{
+}
+```
+
+*** The console
+GridConsole provides IConsole, this has everything needed by the library. You can use this to hook up any other kind of console/textwindow to the library. If you want to use the default console, the library provides an implementation for that.
+
+```C#
+IConsole console = new DotNetConsole();
+```
+
+*** The grid
+The grid requires an IConsole reference to write to. It needs a width and height an optionally takes margins. To achieve single borders instead of global margins, you can fill a row/column with Text elements.
+
+```C#
+IConsole console = new DotNetConsole();
+int width = 3;
+int height = 5;
+int marginWidth = 1;
+int marginHeight = 0;
+Grid grid = new Grid(console, width, height, marginWidth, marginHeight);
+```
+
+*** Putting it together
+To put it together, use a grid's array accessors to put GUI elements in their spots, add event handlers to buttons. Use the render method to redraw the grid. Use the HandleInput method to wait for userinput. The grid has to be redrawn after user input to reflect the changes.
+
+```C#
+IConsole console = new DotNetConsole();
+Grid grid = new Grid(console, 1, 1);
+grid[0, 0] = new Button("Click me!");
+
+while (true)
+{
+    grid.Render();
+    grid.HandleInput();
+}
+```
